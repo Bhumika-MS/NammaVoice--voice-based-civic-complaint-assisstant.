@@ -1,0 +1,133 @@
+/* ==========================================================================
+   NammaVoice - base.css
+   Design tokens, reset, typography, layout helpers. Loaded on EVERY page.
+   ========================================================================== */
+
+:root {
+  /* Colour: navy / teal / white */
+  --navy-950: #07142a;
+  --navy-900: #0a1b36;
+  --navy-800: #10294d;
+  --navy-700: #1a3a66;
+  --navy-600: #2b4f82;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;   /* safe for text on white (AA) */
+  --white: #ffffff;
+  --mist-50: #f5f8fa;
+  --mist-100: #eaf0f4;
+  --mist-200: #d8e2e9;
+  --slate-500: #56667a;
+  --slate-700: #33445a;
+
+  /* Status colours (used by dashboards) */
+  --status-pending: #b45309;
+  --status-pending-bg: #fef3c7;
+  --status-progress: #1d4ed8;
+  --status-progress-bg: #dbeafe;
+  --status-resolved: #0f766e;
+  --status-resolved-bg: #ccfbf1;
+  --urgency-high: #b91c1c;
+  --urgency-high-bg: #fee2e2;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-body: "Figtree", "Noto Sans Kannada", system-ui, sans-serif;
+
+  /* Type scale (1.25 ratio) */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: clamp(1.75rem, 3.2vw, 2.25rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Radius: different sizes for different jobs */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows are navy-tinted, not neutral grey */
+  --shadow-sm: 0 1px 2px rgba(10, 27, 54, 0.08);
+  --shadow-md: 0 8px 24px -8px rgba(10, 27, 54, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(7, 20, 42, 0.5);
+
+  --container: 1160px;
+  --header-h: 68px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--slate-700);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--navy-900);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+p { margin: 0; }
+a { color: var(--teal-700); }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 3px solid var(--teal-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute; left: var(--space-4); top: -100px; z-index: 100;
+  background: var(--teal-400); color: var(--navy-900);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: var(--space-3); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Layout helpers ---------- */
+.container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-9); }
+.section--tint { background: var(--mist-50); }
+.section-head { max-width: 640px; margin-bottom: var(--space-7); }
+.section-head h2 { font-size: var(--text-2xl); }
+.section-head p { margin-top: var(--space-3); font-size: var(--text-lg); color: var(--slate-500); }
+
+@media (max-width: 640px) {
+  .section { padding-block: var(--space-8); }
+}

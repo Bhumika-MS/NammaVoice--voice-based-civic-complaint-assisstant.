@@ -1,0 +1,119 @@
+/* ==========================================================================
+   NammaVoice - components.css
+   Reusable pieces shared by every page: header, footer, buttons, cards,
+   badges, form fields. Page-specific styles live in landing.css etc.
+   ========================================================================== */
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy-900);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-h); gap: var(--space-5);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  text-decoration: none; color: var(--white);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.brand img { width: 34px; height: 34px; }
+.nav__links { display: flex; align-items: center; gap: var(--space-1); }
+.nav__link {
+  color: rgba(255, 255, 255, 0.78); text-decoration: none;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+  font-weight: 500; font-size: 0.95rem;
+  transition: color 0.15s, background 0.15s;
+}
+.nav__link:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); }
+.nav__link[aria-current="page"] { color: var(--white); background: rgba(45, 212, 191, 0.16); }
+.nav__cta { margin-left: var(--space-3); }
+.nav__toggle {
+  display: none; background: none; border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
+  cursor: pointer; font-weight: 600;
+}
+
+@media (max-width: 880px) {
+  .nav__toggle { display: inline-flex; }
+  .nav__links {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: var(--space-1);
+    background: var(--navy-900); padding: var(--space-4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: none;
+  }
+  .nav__links.is-open { display: flex; }
+  .nav__link { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); }
+  .nav__cta { margin: var(--space-2) 0 0; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  padding: 0.8rem 1.5rem; border-radius: var(--radius-pill);
+  border: 2px solid transparent; cursor: pointer; text-decoration: none;
+  font-weight: 600; font-size: var(--text-base); line-height: 1.2;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--teal-400); color: var(--navy-900); }
+.btn--primary:hover { background: var(--teal-300); box-shadow: 0 8px 24px -8px rgba(45, 212, 191, 0.6); }
+.btn--navy { background: var(--navy-900); color: var(--white); }
+.btn--navy:hover { background: var(--navy-700); }
+.btn--ghost { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.35); }
+.btn--ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+.btn--outline { background: var(--white); color: var(--navy-900); border-color: var(--mist-200); }
+.btn--outline:hover { border-color: var(--navy-900); }
+.btn--lg { padding: 1rem 2rem; font-size: 1.1rem; }
+.btn--sm { padding: 0.5rem 1rem; font-size: var(--text-sm); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white); border: 1px solid var(--mist-200);
+  border-radius: var(--radius-md); padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Badges / pills ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.25rem 0.75rem; border-radius: var(--radius-pill);
+  font-size: var(--text-sm); font-weight: 600; line-height: 1.4;
+}
+.badge--demo { background: #fff7ed; color: #9a3412; border: 1px dashed #fdba74; }
+.badge--pending { background: var(--status-pending-bg); color: var(--status-pending); }
+.badge--progress { background: var(--status-progress-bg); color: var(--status-progress); }
+.badge--resolved { background: var(--status-resolved-bg); color: var(--status-resolved); }
+.badge--high { background: var(--urgency-high-bg); color: var(--urgency-high); }
+
+/* ---------- Form fields (used by report + dashboards) ---------- */
+.field { display: grid; gap: var(--space-2); }
+.field label { font-weight: 600; color: var(--navy-900); font-size: var(--text-sm); }
+.input, .select, .textarea {
+  width: 100%; padding: 0.75rem 1rem; background: var(--white);
+  border: 1.5px solid var(--mist-200); border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+.textarea { min-height: 120px; resize: vertical; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy-950); color: rgba(255, 255, 255, 0.7); padding-block: var(--space-8) var(--space-6); }
+.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--space-7); }
+.footer__about p { margin-top: var(--space-4); max-width: 36ch; }
+.footer__col h2 { font-size: var(--text-base); color: var(--white); font-family: var(--font-body); font-weight: 600; margin-bottom: var(--space-4); }
+.footer__col li + li { margin-top: var(--space-2); }
+.footer__col a { color: rgba(255, 255, 255, 0.7); text-decoration: none; }
+.footer__col a:hover { color: var(--teal-300); text-decoration: underline; }
+.footer__note {
+  margin-top: var(--space-7); padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: var(--text-sm);
+}
+@media (max-width: 720px) { .footer__grid { grid-template-columns: 1fr; gap: var(--space-6); } }

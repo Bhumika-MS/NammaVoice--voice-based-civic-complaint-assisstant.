@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NammaVoice | Report civic problems by speaking</title>
+  <meta name="description" content="NammaVoice lets citizens report potholes, garbage, water leaks and broken streetlights by speaking in Kannada or English.">
+  <meta name="theme-color" content="#0a1b36">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__tagline">Your Voice. Your City. Your Change.</p>
+          <h1 id="hero-title">Don't type your complaint. Just speak it.</h1>
+          <p class="hero__lead">Describe a pothole, a leaking pipe or a dark street in Kannada or English. NammaVoice turns what you say into a complaint you can review and submit.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="report.html">Start reporting</a>
+            <a class="btn btn--ghost btn--lg" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="hero__note">Use voice dictation or type your complaint.</p>
+        </div>
+
+        <!-- Illustration of the flow. Static sample, NOT a live AI result. -->
+        <aside class="sample" aria-label="Example of a spoken complaint turning into a report">
+          <span class="sample__tag">Illustrative example</span>
+          <div class="sample__wave" id="sample-wave" aria-hidden="true"></div>
+          <div class="sample__quote">
+            <p class="sample__kn" lang="kn">“ನಮ್ಮ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿ ಬಿದ್ದಿದೆ.”</p>
+            <p class="sample__en">“A large pothole has formed on our road.”</p>
+          </div>
+          <dl class="sample__fields">
+            <div class="sample__row" style="--d:1.2s"><dt>Category</dt><dd>Road damage</dd></div>
+            <div class="sample__row" style="--d:1.7s"><dt>Urgency</dt><dd>High</dd></div>
+            <div class="sample__row" style="--d:2.2s"><dt>Location</dt><dd>Added by you</dd></div>
+          </dl>
+          <p class="sample__foot">Sample only. Real suggestions appear once the AI service is connected.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">From your voice to a tracked complaint in three steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <h3>Speak</h3>
+            <p>Use Wispr Flow to dictate into the complaint field, or use the optional browser microphone. Review and edit the text before continuing.</p>
+          </li>
+          <li class="step">
+            <h3>Review</h3>
+            <p>Your words appear as text that you can edit. A suggested category and urgency are shown for you to check.</p>
+          </li>
+          <li class="step">
+            <h3>Submit and track</h3>
+            <p>Add the location, submit, and keep your reference ID. Follow the status from your complaints page.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="section section--tint" id="languages" aria-labelledby="lang-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="lang-title">Speak the way you speak at home</h2>
+          <p>Choose your language before you record. Kannada and English are supported.</p>
+        </div>
+        <div class="lang-grid" id="language-grid"></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cat-title">Problems you can report</h2>
+          <p>If it affects your street, ward or neighbourhood, you can report it.</p>
+        </div>
+        <ul class="cat-grid" id="category-grid"></ul>
+      </div>
+    </section>
+
+    <!-- Impact (demo values) -->
+    <section class="section impact" id="impact" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="impact-title">What NammaVoice aims to change</h2>
+          <p>Faster reporting should mean faster fixes. These are the numbers we will track.</p>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"></div>
+        <p class="impact__demo" id="impact-demo" hidden>
+          <span class="badge badge--demo">Demo values</span>
+          <span> Sample numbers for this prototype. Real figures will come from the backend.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">See something broken? Say it out loud.</h2>
+        <p>It takes less than a minute to describe a problem and get a reference ID.</p>
+        <a class="btn btn--navy btn--lg" href="report.html">Start reporting</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Script order matters: config, constants, demo data, API, shared UI, page -->
+  <script src="js/config.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="data/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
